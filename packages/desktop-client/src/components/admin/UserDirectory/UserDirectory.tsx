@@ -86,9 +86,9 @@ function UserDirectoryContent({ isModal }: ManageUserDirectoryContentProps) {
         ? allUsers
         : allUsers.filter(
             user =>
-              user.displayName.toLowerCase().includes(filter.toLowerCase()) ||
+              user.displayName?.toLowerCase().includes(filter.toLowerCase()) ||
               user.userName.toLowerCase().includes(filter.toLowerCase()) ||
-              user.role.toLowerCase().includes(filter.toLowerCase()),
+              user.role?.toLowerCase().includes(filter.toLowerCase()),
           )
     ).slice(0, 100 + page * 50);
   }, [allUsers, filter, page]);
